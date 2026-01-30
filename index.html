@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pandu Hidayat Suwarno | Transport Planning Specialist</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Source+Sans+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #1a1a1a;
+            --secondary-color: #2d5a7b;
+            --accent-color: #c97f0c;
+            --text-light: #6b6b6b;
+            --bg-light: #f8f8f8;
+            --white: #ffffff;
+            --border-color: #e0e0e0;
+        }
+
+        body {
+            font-family: 'Source Sans Pro', sans-serif;
+            color: var(--primary-color);
+            background-color: var(--white);
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 3rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--primary-color);
+            font-size: 0.95rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-color);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                gap: 1.5rem;
+                font-size: 0.85rem;
+            }
+
+            nav {
+                padding: 1rem 1.5rem;
+            }
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 5rem;
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, rgba(45, 90, 123, 0.05) 0%, rgba(201, 127, 12, 0.03) 100%);
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(201, 127, 12, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px) translateX(0px);
+            }
+            50% {
+                transform: translateY(30px) translateX(-30px);
+            }
+        }
+
+        .hero-content {
+            max-width: 900px;
+            position: relative;
+            z-index: 10;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 8vw, 4.5rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+            letter-spacing: -2px;
+        }
+
+        .hero .subtitle {
+            font-size: clamp(1.1rem, 4vw, 1.5rem);
+            color: var(--secondary-color);
+            font-weight: 600;
+            margin-bottom: 2rem;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            margin-bottom: 3rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.8;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.9rem 2.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: var(--secondary-color);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(45, 90, 123, 0.2);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--secondary-color);
+            border: 2px solid var(--secondary-color);
+        }
+
+        .btn-secondary:hover {
+            background: var(--secondary-color);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+
+        /* About Section */
+        .about {
+            padding: 6rem 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 3rem;
+            position: relative;
+            padding-bottom: 1.5rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-color), var(--secondary-color));
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            font-size: 1.3rem;
+            color: var(--secondary-color);
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        .about-text p {
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+            font-size: 1rem;
+        }
+
+        .expertise-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .expertise-item {
+            padding: 1.5rem;
+            background: var(--bg-light);
+            border-radius: 12px;
+            border-left: 4px solid var(--accent-color);
+            transition: all 0.3s ease;
+        }
+
+        .expertise-item:hover {
+            transform: translateX(5px);
+            background: white;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .expertise-item h4 {
+            color: var(--secondary-color);
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+            font-weight: 700;
+        }
+
+        .expertise-item p {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin: 0;
+        }
+
+        @media (max-width: 768px) {
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .expertise-list {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Experience Section */
+        .experience {
+            padding: 6rem 2rem;
+            background: var(--bg-light);
+        }
+
+        .experience-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .timeline {
+            position: relative;
+            padding: 2rem 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 30px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--border-color);
+        }
+
+        @media (max-width: 768px) {
+            .timeline::before {
+                left: 15px;
+            }
+        }
+
+        .timeline-item {
+            margin-bottom: 3rem;
+            padding-left: 100px;
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 12px;
+            top: 5px;
+            width: 36px;
+            height: 36px;
+            background: var(--white);
+            border: 3px solid var(--secondary-color);
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .timeline-item:hover::before {
+            background: var(--accent-color);
+            border-color: var(--accent-color);
+            transform: scale(1.2);
+        }
+
+        .timeline-item h3 {
+            font-size: 1.2rem;
+            color: var(--primary-color);
+            margin-bottom: 0.3rem;
+            font-weight: 700;
+        }
+
+        .timeline-date {
+            color: var(--accent-color);
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-company {
+            color: var(--secondary-color);
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+
+        .timeline-description {
+            color: var(--text-light);
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        .timeline-achievements {
+            list-style: none;
+        }
+
+        .timeline-achievements li {
+            color: var(--text-light);
+            padding-left: 1.5rem;
+            margin-bottom: 0.5rem;
+            position: relative;
+        }
+
+        .timeline-achievements li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--accent-color);
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            .timeline-item {
+                padding-left: 60px;
+            }
+        }
+
+        /* Skills Section */
+        .skills {
+            padding: 6rem 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-card {
+            background: linear-gradient(135deg, rgba(45, 90, 123, 0.08) 0%, rgba(201, 127, 12, 0.04) 100%);
+            padding: 2rem;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-color);
+            box-shadow: 0 10px 30px rgba(45, 90, 123, 0.1);
+        }
+
+        .skill-card h4 {
+            font-size: 1.2rem;
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .skill-card p {
+            color: var(--text-light);
+            line-height: 1.7;
+        }
+
+        .skill-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Projects Section */
+        .projects {
+            padding: 6rem 2rem;
+            background: var(--bg-light);
+        }
+
+        .projects-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .project-header {
+            padding: 2rem;
+            background: linear-gradient(135deg, var(--secondary-color) 0%, rgba(45, 90, 123, 0.8) 100%);
+            color: var(--white);
+        }
+
+        .project-header h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .project-year {
+            font-size: 0.85rem;
+            opacity: 0.9;
+        }
+
+        .project-body {
+            padding: 2rem;
+        }
+
+        .project-body p {
+            color: var(--text-light);
+            line-height: 1.7;
+            margin-bottom: 1rem;
+        }
+
+        .project-tags {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            display: inline-block;
+            background: var(--bg-light);
+            color: var(--secondary-color);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 6rem 2rem;
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .contact h2 {
+            margin-bottom: 1rem;
+        }
+
+        .contact-intro {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            margin-bottom: 3rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .contact-methods {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .contact-card {
+            padding: 2rem;
+            background: var(--bg-light);
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .contact-card:hover {
+            background: linear-gradient(135deg, rgba(45, 90, 123, 0.1) 0%, rgba(201, 127, 12, 0.05) 100%);
+            transform: translateY(-5px);
+        }
+
+        .contact-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-card h3 {
+            color: var(--secondary-color);
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .contact-card p {
+            color: var(--text-light);
+            margin: 0;
+            word-break: break-all;
+        }
+
+        .availability {
+            background: linear-gradient(135deg, var(--secondary-color) 0%, rgba(45, 90, 123, 0.9) 100%);
+            color: var(--white);
+            padding: 2rem;
+            border-radius: 12px;
+            margin-top: 3rem;
+        }
+
+        .availability h3 {
+            margin-bottom: 1rem;
+        }
+
+        .availability p {
+            margin: 0.5rem 0;
+            font-size: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary-color);
+            color: var(--white);
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+
+        footer p {
+            margin: 0;
+            opacity: 0.8;
+        }
+
+        /* Smooth Scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Loading Animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        section {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        section:nth-child(2) { animation-delay: 0.1s; }
+        section:nth-child(3) { animation-delay: 0.2s; }
+        section:nth-child(4) { animation-delay: 0.3s; }
+        section:nth-child(5) { animation-delay: 0.4s; }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">PHS</div>
+        <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Pandu Hidayat Suwarno</h1>
+            <p class="subtitle">Transport Planning Specialist</p>
+            <p>Transportation professional with 7+ years of expertise in Traffic Impact Analysis (Andalalin) documentation, operational analysis, and national project management. Experienced managing 25+ large-scale infrastructure projects across Indonesia.</p>
+            <div class="cta-buttons">
+                <a href="#contact" class="btn btn-primary">Get In Touch</a>
+                <a href="#projects" class="btn btn-secondary">View Projects</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <h2 class="section-title">About Me</h2>
+        <div class="about-content">
+            <div class="about-text">
+                <h3>Transportation & Data Analysis Professional</h3>
+                <p>Based in Bekasi, West Java, I bring deep expertise in traffic impact analysis, transportation modeling, and operational facility evaluation with rigorous quality standards.</p>
+                <p>With official certification as an Andalalin Composer from the Directorate General of Land Transportation and formal education in Diploma IV Land Transportation, I thoroughly understand industry regulations and standards.</p>
+                <p>My experience encompasses collaboration with diverse stakeholders—from government agencies, developers, to contractors—ensuring every project meets the highest quality standards and complies with Indonesian Ministry of Transportation regulations.</p>
+            </div>
+            <div>
+                <div class="expertise-list">
+                    <div class="expertise-item">
+                        <h4>📊 Data Analysis</h4>
+                        <p>Large-scale operational data processing with statistical approach</p>
+                    </div>
+                    <div class="expertise-item">
+                        <h4>🚗 Traffic Modeling</h4>
+                        <p>Vehicle flow analysis and transportation movement based on field surveys</p>
+                    </div>
+                    <div class="expertise-item">
+                        <h4>📋 Document Preparation</h4>
+                        <p>Andalalin, Feasibility Studies, and technical reports per current regulations</p>
+                    </div>
+                    <div class="expertise-item">
+                        <h4>🤝 Technical Coordination</h4>
+                        <p>Project management and cross-institutional government & private sector communication</p>
+                    </div>
+                    <div class="expertise-item">
+                        <h4>🎓 Certification</h4>
+                        <p>Andalalin Composer Competency Certificate - Directorate General of Land Transportation (2018)</p>
+                    </div>
+                    <div class="expertise-item">
+                        <h4>💻 Technical Skills</h4>
+                        <p>AutoCAD, MS Office, statistical analysis, and transportation software</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section class="experience" id="experience">
+        <div class="experience-container">
+            <h2 class="section-title">Professional Experience</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-date">Nov 2017 – Present (7 years)</div>
+                    <h3>Andalalin Consultant</h3>
+                    <div class="timeline-company">CV Parama Prima Consult</div>
+                    <p class="timeline-description">Leading Traffic Impact Analysis (Andalalin) documentation and field technical coordination for national and regional projects.</p>
+                    <ul class="timeline-achievements">
+                        <li>Managing traffic survey teams for data collection and field verification</li>
+                        <li>Performing vehicle flow analysis, transportation movement, and modeling</li>
+                        <li>Preparing 25+ Andalalin documents meeting Ministry of Transportation standards</li>
+                        <li>Coordinating with government agencies, developers, and contractors</li>
+                    </ul>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-date">2022 – 2024</div>
+                    <h3>Transport & Operational Data Analyst</h3>
+                    <div class="timeline-company">PT Surveyor Indonesia (Project-Based)</div>
+                    <p class="timeline-description">Operational and transportation analyst for national parking facility (UPPKB) performance evaluation through large-scale data processing.</p>
+                    <ul class="timeline-achievements">
+                        <li>Processing and analyzing UPPKB operational data (daily, monthly, annual)</li>
+                        <li>Conducting statistical analysis for strategic work program formulation</li>
+                        <li>Preparing official study reports and facility evaluations</li>
+                        <li>Generating analysis serving as reference for national service improvement programs</li>
+                    </ul>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-date">2013 – 2017</div>
+                    <h3>Education: Diploma IV Land Transportation</h3>
+                    <div class="timeline-company">School of Land Transportation</div>
+                    <p class="timeline-description">Formal education in land transportation with focus on analysis, planning, and transportation management.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="skills" id="skills">
+        <h2 class="section-title">Skills & Competencies</h2>
+        <div class="skills-grid">
+            <div class="skill-card">
+                <div class="skill-icon">📋</div>
+                <h4>Andalalin Documentation</h4>
+                <p>Traffic Impact Analysis documents per Permenhub No. 17 Year 2021 with comprehensive modeling and evidence-based recommendations</p>
+            </div>
+
+            <div class="skill-card">
+                <div class="skill-icon">📊</div>
+                <h4>Transportation Data Analysis</h4>
+                <p>Large-scale operational data processing, statistical trend analysis, and pattern identification for decision support</p>
+            </div>
+
+            <div class="skill-card">
+                <div class="skill-icon">🚗</div>
+                <h4>Traffic Modeling</h4>
+                <p>Vehicle flow analysis, transportation movement, and road access design with proven methodology</p>
+            </div>
+
+            <div class="skill-card">
+                <div class="skill-icon">🏗️</div>
+                <h4>Feasibility Studies</h4>
+                <p>UPPKB Feasibility Study, infrastructure evaluation, and One Stop Service implementation potential assessment</p>
+            </div>
+
+            <div class="skill-card">
+                <div class="skill-icon">🤝</div>
+                <h4>Project Management</h4>
+                <p>Technical coordination across institutions, professional communication, and stakeholder management</p>
+            </div>
+
+            <div class="skill-card">
+                <div class="skill-icon">💻</div>
+                <h4>Technical Tools</h4>
+                <p>AutoCAD, Microsoft Office (Word, Excel, PowerPoint), analysis software, and digital collaboration platforms</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="projects" id="projects">
+        <div class="projects-container">
+            <h2 class="section-title">Selected Projects</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3>Cimanggis–Cibitung Toll Sections 1 & 2</h3>
+                        <p class="project-year">2020 – 2021</p>
+                    </div>
+                    <div class="project-body">
+                        <p>Comprehensive Andalalin preparation for major toll project involving traffic impact analysis, modeling, and road access design.</p>
+                        <div class="project-tags">
+                            <span class="tag">Andalalin</span>
+                            <span class="tag">Road Infrastructure</span>
+                            <span class="tag">Modeling</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3>UPPKB Operations Support Phase 1-3</h3>
+                        <p class="project-year">2022 – 2024</p>
+                    </div>
+                    <div class="project-body">
+                        <p>Operational analysis and data processing for national parking facility performance evaluation, generating strategic insights.</p>
+                        <div class="project-tags">
+                            <span class="tag">Data Analysis</span>
+                            <span class="tag">Operational Evaluation</span>
+                            <span class="tag">Statistics</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3>UPPKB FS West Java & Banten</h3>
+                        <p class="project-year">2021</p>
+                    </div>
+                    <div class="project-body">
+                        <p>Comprehensive feasibility study for public parking facility development in two provinces, including feasibility analysis and implementation recommendations.</p>
+                        <div class="project-tags">
+                            <span class="tag">Feasibility Study</span>
+                            <span class="tag">Multi-Province</span>
+                            <span class="tag">Government</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3>Shell & Lippo SPBU Tangerang</h3>
+                        <p class="project-year">2021 – 2022</p>
+                    </div>
+                    <div class="project-body">
+                        <p>Andalalin preparation for large-scale commercial facility with traffic impact analysis and vehicle access optimization.</p>
+                        <div class="project-tags">
+                            <span class="tag">Andalalin</span>
+                            <span class="tag">Commercial</span>
+                            <span class="tag">Private Sector</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3>Donggala Fertilizer Plant</h3>
+                        <p class="project-year">2018</p>
+                    </div>
+                    <div class="project-body">
+                        <p>Traffic impact analysis and transportation access assessment for national-scale industrial facility with comprehensive field survey.</p>
+                        <div class="project-tags">
+                            <span class="tag">Industrial</span>
+                            <span class="tag">Andalalin</span>
+                            <span class="tag">Field Survey</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3>KM 57 Karawang Rest Area</h3>
+                        <p class="project-year">2018</p>
+                    </div>
+                    <div class="project-body">
+                        <p>Andalalin preparation for toll road rest area facility, including traffic analysis and access design for user safety.</p>
+                        <div class="project-tags">
+                            <span class="tag">Andalalin</span>
+                            <span class="tag">Toll Road Facility</span>
+                            <span class="tag">Safety</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <h2 class="section-title">Let's Collaborate</h2>
+        <p class="contact-intro">I'm open to transportation consulting projects, data analysis work, and collaboration opportunities in infrastructure development. Let's discuss how I can support your project goals.</p>
+
+        <div class="contact-methods">
+            <a href="mailto:Panduhs1319@gmail.com" class="contact-card">
+                <div class="contact-icon">📧</div>
+                <h3>Email</h3>
+                <p>Panduhs1319@gmail.com</p>
+            </a>
+
+            <a href="https://wa.me/6281281433222" class="contact-card">
+                <div class="contact-icon">📱</div>
+                <h3>WhatsApp</h3>
+                <p>+62 812 8143 3222</p>
+            </a>
+
+            <a href="https://www.linkedin.com/in/panduhs/" class="contact-card" target="_blank">
+                <div class="contact-icon">💼</div>
+                <h3>LinkedIn</h3>
+                <p>linkedin.com/in/panduhs</p>
+            </a>
+        </div>
+
+        <div class="availability">
+            <h3>Current Availability</h3>
+            <p>✓ Open for freelance and project-based consulting work</p>
+            <p>✓ Flexible working hours (WIB UTC+7)</p>
+            <p>✓ Experienced with remote work across different time zones</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2025 Pandu Hidayat Suwarno | Transport Planning Specialist | Building expertise in Indonesian transportation solutions</p>
+    </footer>
+
+    <script>
+        // Smooth scroll for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Simple scroll indicator
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 100) {
+                nav.style.boxShadow = '0 2px 10px rgba(0,0,0,0.1)';
+            } else {
+                nav.style.boxShadow = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
